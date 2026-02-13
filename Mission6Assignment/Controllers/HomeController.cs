@@ -10,5 +10,10 @@ namespace Mission6Assignment.Controllers
         {
             return View();
         }
+
+        public IActionResult GetToKnowJoel ()
+        {
+            return View();
+        }
     }
 }
