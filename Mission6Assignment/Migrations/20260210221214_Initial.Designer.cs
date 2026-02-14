@@ -9,7 +9,7 @@ using Mission6Assignment.Models;
 
 namespace Mission6Assignment.Migrations
 {
-    [DbContext(typeof(DefaultApplicationContext))]
+    [DbContext(typeof(MovieContext))]
     [Migration("20260210221214_Initial")]
     partial class Initial
     {

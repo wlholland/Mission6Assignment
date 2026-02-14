@@ -9,19 +9,19 @@ namespace Mission6Assignment.Models
         public int MovieId { get; set; }
 
         [Required]
-        public string Category { get; set; }
+        public required string Category { get; set; }
 
         [Required]
-        public string Title { get; set; }
+        public required string Title { get; set; }
 
         [Required]
         public int Year { get; set; }
 
         [Required]
-        public string Director { get; set; }
+        public required string Director { get; set; }
 
         [Required]
-        public string Rating { get; set; }
+        public required string Rating { get; set; }
 
         public bool Edited { get; set; } // True = Yes, False = No
 

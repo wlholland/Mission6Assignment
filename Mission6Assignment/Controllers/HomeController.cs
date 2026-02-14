@@ -15,5 +15,11 @@ namespace Mission6Assignment.Controllers
         {
             return View();
         }
+
+        // Navigate to the movie entry form
+        public IActionResult EnterMovie()
+        {
+            return RedirectToAction("Enter", "Movies");
+        }
     }
 }

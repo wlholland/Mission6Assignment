@@ -8,7 +8,7 @@ using Mission6Assignment.Models;
 
 namespace Mission6Assignment.Migrations
 {
-    [DbContext(typeof(DefaultApplicationContext))]
+    [DbContext(typeof(MovieContext))]
     partial class DefaultApplicationContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -16,19 +16,44 @@ namespace Mission6Assignment.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.3");
 
-            modelBuilder.Entity("Mission6Assignment.Models.Application", b =>
+            modelBuilder.Entity("Mission6Assignment.Models.Movie", b =>
                 {
-                    b.Property<int>("ApplicationId")
+                    b.Property<int>("MovieId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("FirstName")
+                    b.Property<string>("Category")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.HasKey("ApplicationId");
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
-                    b.ToTable("Applications");
+                    b.Property<int>("Year")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Director")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Rating")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Edited")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("LentTo")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("TEXT")
+                        .HasMaxLength(25);
+
+                    b.HasKey("MovieId");
+
+                    b.ToTable("Movies");
                 });
 #pragma warning restore 612, 618
         }
