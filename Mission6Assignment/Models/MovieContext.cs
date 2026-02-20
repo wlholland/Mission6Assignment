@@ -11,5 +11,8 @@ namespace Mission6Assignment.Models
 
         // Movies DbSet stores the Movie entities in the SQLite database.
         public DbSet<Movie> Movies { get; set; }
+
+        // Categories DbSet maps the Categories table in the DB
+        public DbSet<Category> Categories { get; set; }
     }
 }

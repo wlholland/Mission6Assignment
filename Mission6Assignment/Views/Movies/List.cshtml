@@ -8,6 +8,7 @@
 
 <p>
     <a class="btn btn-primary" asp-action="Enter">Add New Movie</a>
+    <a class="btn btn-secondary" asp-action="List">Refresh</a>
 </p>
 
 <table class="table">
@@ -28,13 +29,19 @@
     {
         <tr>
             <td>@m.Title</td>
-            <td>@m.Category</td>
+            <td>@(m.Category?.CategoryName ?? (m.CategoryId.HasValue ? m.CategoryId.ToString() : ""))</td>
             <td>@m.Year</td>
-            <td>@m.Director</td>
-            <td>@m.Rating</td>
+            <td>@(m.Director ?? "")</td>
+            <td>@(m.Rating ?? "")</td>
             <td>@(m.Edited ? "Yes" : "No")</td>
-            <td>@m.LentTo</td>
-            <td>@m.Notes</td>
+            <td>@(m.LentTo ?? "")</td>
+            <td>@(m.Notes ?? "")</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@m.MovieId">Edit</a>
+                <form asp-action="Delete" asp-route-id="@m.MovieId" method="post" class="d-inline" onsubmit="return confirm('Delete this movie?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
         </tr>
     }
     </tbody>
