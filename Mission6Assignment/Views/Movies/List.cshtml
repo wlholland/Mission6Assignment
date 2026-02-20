@@ -6,10 +6,13 @@
 
 <h2>Movies</h2>
 
-<p>
-    <a class="btn btn-primary" asp-action="Enter">Add New Movie</a>
-    <a class="btn btn-secondary" asp-action="List">Refresh</a>
-</p>
+<form method="get" asp-action="List" class="mb-3 form-inline">
+    <div class="d-flex gap-2 align-items-center">
+        <a class="btn btn-primary" asp-action="Enter">Add New Movie</a>
+        <input name="q" value="@(ViewBag.SearchTerm ?? "")" class="form-control ms-3" placeholder="Search by title" />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+</form>
 
 <table class="table">
     <thead>
@@ -20,6 +23,7 @@
             <th>Director</th>
             <th>Rating</th>
             <th>Edited</th>
+            <th>CopiedToPlex</th>
             <th>Lent To</th>
             <th>Notes</th>
         </tr>
@@ -34,6 +38,7 @@
             <td>@(m.Director ?? "")</td>
             <td>@(m.Rating ?? "")</td>
             <td>@(m.Edited ? "Yes" : "No")</td>
+            <td>@(m.CopiedToPlex ? "Yes" : "No")</td>
             <td>@(m.LentTo ?? "")</td>
             <td>@(m.Notes ?? "")</td>
             <td>

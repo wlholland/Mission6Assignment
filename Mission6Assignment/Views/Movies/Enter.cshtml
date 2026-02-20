@@ -7,9 +7,24 @@
 <h2>Enter Movie</h2>
 
 <form asp-action="Enter" method="post">
+    @Html.AntiForgeryToken()
     @* preserve identity and non-editable required flags when editing *@
-    <input asp-for="MovieId" type="hidden" />
-    <input asp-for="CopiedToPlex" type="hidden" />
+    @if (Model != null && Model.MovieId != 0)
+    {
+        <input asp-for="MovieId" type="hidden" />
+    }
+    else
+    {
+        // ensure binder receives a valid integer for MovieId when creating
+        <input name="MovieId" type="hidden" value="0" />
+    }
+
+    @* CopiedToPlex is required in the model; render a checkbox so TagHelpers emit proper hidden fallback *@
+    <div class="mb-3 form-check">
+        <input asp-for="CopiedToPlex" class="form-check-input" type="checkbox" />
+        <label asp-for="CopiedToPlex" class="form-check-label"></label>
+    </div>
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
     <div class="mb-3">
         <label asp-for="CategoryId" class="form-label"></label>
         <select asp-for="CategoryId" class="form-select">
